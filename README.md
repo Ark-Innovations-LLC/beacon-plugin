@@ -2,10 +2,15 @@
 
 Beacon puts your agent's status on your iPhone: home-screen widget cards, notifications, questions you answer from your phone, and Live Activities on the Lock Screen and Dynamic Island.
 
-This plugin bundles:
+This plugin connects the hosted Beacon MCP server at `https://mcp.usebcn.com/mcp`. You sign in once with your Beacon account (OAuth). There's no API key to paste.
 
-- **MCP server**: the hosted Beacon server at `https://mcp.usebcn.com/mcp`. You sign in once with your Beacon account (OAuth). There's no API key to paste.
-- **Skill** (`skills/beacon`): tells the agent when to post, which surface to use, how to name itself, and to clean up after itself.
+The server also serves the `beacon` skill, which tells the agent when to post, which surface to use, how to name itself, and to clean up after itself. It arrives over MCP's Skills extension, so it stays in step with the server and there's no skill file to install. Claude Code 2.1.331 or later loads it, and so do Claude chats that use the Beacon connector.
+
+You can also skip the plugin and add the server directly:
+
+```
+claude mcp add --transport http beacon https://mcp.usebcn.com/mcp
+```
 
 ## Requirements
 
